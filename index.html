@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>한국 인기 쇼츠 TOP 9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>한국 인기 쇼츠 TOP 9</h1>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn" class="btn btn-secondary" aria-label="새로고침">새로고침</button>
+      <button id="apiKeyBtn" class="btn btn-primary" aria-label="API 키 설정">API 키</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div id="notice" class="notice hidden"></div>
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <div id="loading" class="loading hidden" aria-hidden="true" role="status">
+    <div class="spinner"></div>
+    <p>불러오는 중...</p>
+  </div>
+
+  <div id="apiKeyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="apiKeyTitle">
+    <div class="modal-content">
+      <h2 id="apiKeyTitle">YouTube API 키 설정</h2>
+      <p class="muted">YouTube Data API v3 키를 입력하세요. 키는 로컬에만 저장됩니다.</p>
+      <label for="apiKeyInput" class="sr-only">API 키</label>
+      <input id="apiKeyInput" type="password" placeholder="AIza..." autocomplete="off" />
+      <div class="modal-actions">
+        <button id="cancelApiKey" class="btn btn-secondary">취소</button>
+        <button id="saveApiKey" class="btn btn-primary">저장</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <small>데이터 원본: YouTube Data API v3 • 한국 지역 • 오늘 업로드된 쇼츠</small>
+  </footer>
+
+  <script src="./app.js" defer></script>
+  <noscript>이 웹앱을 사용하려면 JavaScript가 필요합니다.</noscript>
+</body>
+</html>
+
+
